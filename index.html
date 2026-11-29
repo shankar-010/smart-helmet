@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Helmet Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>🪖 Smart Helmet</h2>
+    <p class="tagline">Safety Monitoring System</p>
+
+    <nav>
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="#photos">Captured Photos</a>
+      <a href="#videos">Recorded Videos</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span class="status-dot"></span>
+      Prototype System
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Helmet Monitoring Dashboard</h1>
+        <p>Monitor captured photos and videos</p>
+      </div>
+      <div class="helmet-status">
+        <span class="status-dot"></span>
+        Helmet status: <strong>Waiting for connection</strong>
+      </div>
+    </header>
+
+    <section id="dashboard">
+      <h2>Overview</h2>
+
+      <div class="stats">
+        <div class="stat-card">
+          <p>Total Photos</p>
+          <h2 id="photoCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Total Videos</p>
+          <h2 id="videoCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Latest Capture</p>
+          <h2 id="latestCapture">--</h2>
+        </div>
+      </div>
+    </section>
+
+<section id="photos">
+  <h2>Captured Photos</h2>
+
+  <input
+    type="file"
+    id="photoInput"
+    accept="image/*"
+    multiple
+  >
+
+  <div id="photoGallery" class="gallery">
+    <p class="empty">No photos uploaded yet.</p>
+  </div>
+</section>
+
+<section id="videos">
+  <h2>Recorded Videos</h2>
+
+  <input
+    type="file"
+    id="videoInput"
+    accept="video/*"
+    multiple
+  >
+
+  <div id="videoGallery" class="gallery">
+    <p class="empty">No videos uploaded yet.</p>
+  </div>
+</section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
