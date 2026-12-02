@@ -171,3 +171,50 @@ renderPhotos();
 renderVideos();
 updateDashboard();
 loadCloudPhotos();
+
+
+async function loadSOSAlerts() {
+  const container = document.getElementById("sosAlerts");
+
+  try {
+    const response = await fetch("/api/sos");
+
+    if (!response.ok) {
+      throw new Error("Could not load SOS alerts");
+    }
+
+    const alerts = await response.json();
+
+    if (alerts.length === 0) {
+      container.textContent = "No emergency alerts yet.";
+      return;
+    }
+
+    container.innerHTML = "";
+
+    alerts.forEach(alert => {
+      const card = document.createElement("div");
+
+      card.style.padding = "15px";
+      card.style.margin = "10px 0";
+      card.style.border = "1px solid #ddd";
+      card.style.borderRadius = "8px";
+
+      card.innerHTML = `
+        <h3>🚨 SOS Emergency</h3>
+        <p>Worker: ${alert.worker_id}</p>
+        <p>Message: ${alert.message}</p>
+        <p>Time: ${new Date(alert.created_at).toLocaleString()}</p>
+      `;
+
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    container.textContent = error.message;
+    console.error(error);
+  }
+}
+
+loadSOSAlerts();
+setInterval(loadSOSAlerts, 10000);
