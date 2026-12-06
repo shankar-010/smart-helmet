@@ -1,4 +1,4 @@
-
+<!-- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,6 +95,184 @@
     Loading SOS alerts...
   </div>
 </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html> -->
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Smart Helmet | Monitoring Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🪖</div>
+      <div>
+        <h2>Smart Helmet</h2>
+        <p>SAFETY MONITORING</p>
+      </div>
+    </div>
+
+    <p class="nav-heading">MAIN MENU</p>
+    <nav>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-link" href="#photos"><span>▧</span> Captured Photos</a>
+      <a class="nav-link" href="#videos"><span>▷</span> Recorded Videos</a>
+      <a class="nav-link" href="#sos"><span>⚠</span> Emergency Alerts</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span class="status-dot"></span>
+      <div>
+        <strong>Prototype System</strong>
+        <p>Safety monitoring platform</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar" id="dashboard">
+      <div>
+        <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+        <h1>Helmet Monitoring Dashboard</h1>
+        <p class="subtitle">Manage and monitor your smart helmet activity.</p>
+      </div>
+
+      <div class="device-status">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Waiting for connection</strong>
+          <small>Helmet device status</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-label">SMART INDUSTRIAL SAFETY</span>
+        <h2>Smarter monitoring.<br><span>Safer workplaces.</span></h2>
+        <p>Access captured photos, recorded videos and emergency activity from your smart helmet in one place.</p>
+        <a href="#photos" class="hero-button">View captured media <span>→</span></a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-orbit"></div>
+        <div class="hero-emoji">🪖</div>
+        <span class="hero-caption">INTELLIGENT<br>PROTECTION</span>
+      </div>
+    </section>
+
+    <section class="overview">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">AT A GLANCE</p>
+          <h2>Activity Overview</h2>
+        </div>
+        <span class="small-note">Dashboard statistics</span>
+      </div>
+
+      <div class="stats">
+        <article class="stat-card">
+          <div class="stat-icon blue">▧</div>
+          <p>Total Photos</p>
+          <h3 id="photoCount">0</h3>
+          <small>Captured images</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon purple">▷</div>
+          <p>Total Videos</p>
+          <h3 id="videoCount">0</h3>
+          <small>Recorded footage</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon orange">◷</div>
+          <p>Latest Capture</p>
+          <h3 id="latestCapture">--</h3>
+          <small>Most recent activity</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="media-section" id="photos">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">IMAGE LIBRARY</p>
+          <h2>Captured Photos</h2>
+          <p class="section-description">Browse and manage captured images.</p>
+        </div>
+    
+      </div>
+
+
+      <div id="photoGallery" class="gallery">
+        <div class="empty-state">
+          <div class="empty-icon">▧</div>
+          <h3>No photos uploaded yet</h3>
+          <p>Your captured photos will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="media-section" id="videos">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">VIDEO LIBRARY</p>
+          <h2>Recorded Videos</h2>
+          <p class="section-description">Browse and manage recorded footage.</p>
+        </div>
+        <!-- <label for="videoInput" class="upload-button purple-button">
+          <span>＋</span> Upload Videos
+        </label> -->
+      </div>
+
+      <!-- <input type="file" id="videoInput" accept="video/*" multiple hidden> -->
+
+      <div id="videoGallery" class="gallery">
+        <div class="empty-state">
+          <div class="empty-icon purple-icon">▷</div>
+          <h3>No videos uploaded yet</h3>
+          <p>Your recorded videos will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sos-section" id="sos">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EMERGENCY MONITORING</p>
+          <h2>Emergency SOS Alerts</h2>
+          <p class="section-description">Monitor emergency events reported by the helmet.</p>
+        </div>
+        <span class="sos-badge">SOS MONITOR</span>
+      </div>
+
+      <div id="sosAlerts">
+        <div class="empty-state">
+          <div class="empty-icon sos-icon">⚠</div>
+          <h3>No emergency alerts</h3>
+          <p>Emergency notifications will appear here when connected.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>SMART HELMET MONITORING SYSTEM</span>
+      <span>INDUSTRIAL SAFETY PROTOTYPE</span>
+    </footer>
 
   </main>
 
