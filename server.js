@@ -149,15 +149,16 @@ app.get("/api/media", async (req, res) => {
             .from(process.env.SUPABASE_BUCKET)
             .createSignedUrl(item.storage_path, 3600);
 
-        if (signedError) {
-          console.error(
-            "File not available:",
-            item.file_name,
-            item.storage_path,
-            signedError.message
-          );
-          continue;
-        }
+if (signedError) {
+  console.error("MISSING STORAGE FILE:", {
+    id: item.id,
+    file_name: item.file_name,
+    storage_path: item.storage_path,
+    error: signedError.message
+  });
+
+  continue;
+}
 
         media.push({
           ...item,
