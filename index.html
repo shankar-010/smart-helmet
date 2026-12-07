@@ -218,13 +218,12 @@
       </div>
 
 
-      <div id="photoGallery" class="gallery">
-        <div class="empty-state">
-          <div class="empty-icon">▧</div>
-          <h3>No photos uploaded yet</h3>
-          <p>Your captured photos will appear here.</p>
-        </div>
-      </div>
+<div id="photoGallery" class="gallery">
+  <div class="loading-state">
+    <span class="loading-spinner"></span>
+    <span>Loading captured photos...</span>
+  </div>
+</div>
     </section>
 
     <section class="media-section" id="videos">
@@ -241,13 +240,20 @@
 
       <!-- <input type="file" id="videoInput" accept="video/*" multiple hidden> -->
 
-      <div id="videoGallery" class="gallery">
+      <!-- <div id="videoGallery" class="gallery">
         <div class="empty-state">
           <div class="empty-icon purple-icon">▷</div>
           <h3>No videos uploaded yet</h3>
           <p>Your recorded videos will appear here.</p>
         </div>
-      </div>
+      </div> -->
+
+      <div id="videoGallery" class="gallery">
+  <div class="loading-state">
+    <span class="loading-spinner"></span>
+    <span>Loading recorded videos...</span>
+  </div>
+</div>
     </section>
 
     <section class="sos-section" id="sos">
