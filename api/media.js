@@ -121,26 +121,49 @@ module.exports = async (req, res) => {
 
       if (error) throw error;
 
-      const media = [];
+      // const media = [];
 
-      for (const item of data) {
-        const { data: signed, error: signedError } =
-          await supabase.storage
-            .from(process.env.SUPABASE_BUCKET)
-            .createSignedUrl(item.storage_path, 3600);
+      // for (const item of data) {
+      //   const { data: signed, error: signedError } =
+      //     await supabase.storage
+      //       .from(process.env.SUPABASE_BUCKET)
+      //       .createSignedUrl(item.storage_path, 3600);
 
-        if (signedError) {
-          console.error("Skipping unavailable file:", signedError.message);
-          continue;
-        }
+      //   if (signedError) {
+      //     console.error("Skipping unavailable file:", signedError.message);
+      //     continue;
+      //   }
 
-        media.push({
-          ...item,
-          url: signed.signedUrl
-        });
-      }
+      //   media.push({
+      //     ...item,
+      //     url: signed.signedUrl
+      //   });
+      // }
 
-      return res.status(200).json(media);
+      //new1st
+
+      const media = await Promise.all(
+  data.map(async (item) => {
+    const { data: signed, error: signedError } =
+      await supabase.storage
+        .from(process.env.SUPABASE_BUCKET)
+        .createSignedUrl(item.storage_path, 3600);
+
+    if (signedError) {
+      console.error("Skipping unavailable file:", signedError.message);
+      return null;
+    }
+
+    return {
+      ...item,
+      url: signed.signedUrl
+    };
+  })
+);
+
+const validMedia = media.filter(Boolean);
+
+      return res.status(200).json(validMedia);
     }
 
     // DELETE: Delete media

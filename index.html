@@ -89,6 +89,8 @@
   </div>
 </section>
 
+
+
 <section id="sos">
   <h2>Emergency SOS Alerts</h2>
   <div id="sosAlerts">
@@ -114,7 +116,46 @@
   <title>Smart Helmet | Monitoring Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="login-locked">
+
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+
+      <div class="login-logo">🪖</div>
+
+      <p class="login-eyebrow">SMART INDUSTRIAL SAFETY</p>
+      <h1>Welcome Back</h1>
+      <p class="login-subtitle">Sign in to access your helmet dashboard.</p>
+
+      <form id="loginForm">
+        <label for="loginUsername">Username</label>
+        <input
+          type="text"
+          id="loginUsername"
+          placeholder="Enter username"
+          autocomplete="username"
+          required
+        >
+
+        <label for="loginPassword">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+
+        <p id="loginError" class="login-error"></p>
+
+        <button type="submit" class="login-button">
+          Sign In <span>→</span>
+        </button>
+      </form>
+
+      <p class="login-footer">SECURE DASHBOARD ACCESS</p>
+    </div>
+  </section>
 
   <aside class="sidebar">
     <div class="brand">
@@ -158,6 +199,9 @@
           <small>Helmet device status</small>
         </div>
       </div>
+      <button id="logoutBtn" class="logout-button" type="button">
+  Logout ↗
+</button>
     </header>
 
     <section class="hero">
@@ -255,6 +299,11 @@
   </div>
 </div>
     </section>
+
+    <!-- <section id="test-controls" style="padding:20px; margin:20px 0; background:#fff; border-radius:12px;">
+  <h2>Temporary SOS Test</h2>
+  <button id="testSosBtn">Test Notification + Siren</button>
+</section> -->
 
     <section class="sos-section" id="sos">
       <div class="section-heading">
