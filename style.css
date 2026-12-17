@@ -1043,3 +1043,20 @@ nav {
     padding: 15px;
   }
 }
+
+.site-footer {
+  text-align: center;
+  padding: 20px 15px;
+  margin-top: 40px;
+  border-top: 1px solid #e5e7eb;
+  color: #777;
+  font-size: 13px;
+}
+
+.site-footer p {
+  margin: 5px 0;
+}
+
+.site-footer strong {
+  color: #333;
+}

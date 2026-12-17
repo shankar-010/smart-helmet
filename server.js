@@ -140,43 +140,44 @@ app.get("/api/media", async (req, res) => {
 
     if (error) throw error;
 
-    const media = [];
 
-    for (const item of data) {
-      try {
-        const { data: signed, error: signedError } =
-          await supabase.storage
-            .from(process.env.SUPABASE_BUCKET)
-            .createSignedUrl(item.storage_path, 3600);
+const startTime = Date.now();
 
-if (signedError) {
-  console.error("MISSING STORAGE FILE:", {
-    id: item.id,
-    file_name: item.file_name,
-    storage_path: item.storage_path,
-    error: signedError.message
-  });
+const mediaResults = await Promise.all(
+  data.map(async (item) => {
+    try {
+      const { data: signed, error: signedError } =
+        await supabase.storage
+          .from(process.env.SUPABASE_BUCKET)
+          .createSignedUrl(item.storage_path, 3600);
 
-  continue;
-}
-
-        media.push({
-          ...item,
-          url: signed.signedUrl
+      if (signedError || !signed?.signedUrl) {
+        console.error("MISSING STORAGE FILE:", {
+          id: item.id,
+          file_name: item.file_name,
+          storage_path: item.storage_path,
+          error: signedError?.message
         });
 
-      } catch (fileError) {
-        console.error(
-          "Skipping file:",
-          item.file_name,
-          fileError.message
-        );
+        return null;
       }
-    }
 
-    console.log(
-      `Media loaded: ${media.length} of ${data.length} files`
-    );
+      return {
+        ...item,
+        url: signed.signedUrl
+      };
+    } catch (fileError) {
+      console.error("Skipping file:", item.file_name, fileError.message);
+      return null;
+    }
+  })
+);
+
+const media = mediaResults.filter(Boolean);
+
+console.log(
+  `Media loaded: ${media.length} of ${data.length} files in ${Date.now() - startTime}ms`
+);
 
     return res.json(media);
 
