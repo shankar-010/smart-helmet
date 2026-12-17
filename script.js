@@ -1671,7 +1671,7 @@ loadSOSAlerts();
 setInterval(loadCloudMedia, 10000);
 
 // SOS CHECK: every 1 second.
-setInterval(loadSOSAlerts, 10000);
+setInterval(loadSOSAlerts, 1000);
 document.getElementById("testSosBtn")?.addEventListener("click", async () => {
   showSOSNotification({ worker_id: "TEST WORKER" });
   await playSOSSiren();
